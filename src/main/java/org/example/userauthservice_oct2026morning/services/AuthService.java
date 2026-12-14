@@ -1,8 +1,12 @@
 package org.example.userauthservice_oct2026morning.services;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.MacAlgorithm;
 import org.antlr.v4.runtime.misc.Pair;
+import org.example.userauthservice_oct2026morning.clients.KafkaProducerClient;
+import org.example.userauthservice_oct2026morning.dtos.EmailDto;
 import org.example.userauthservice_oct2026morning.exceptions.EmailAlreadyUsedException;
 import org.example.userauthservice_oct2026morning.exceptions.IncorrectPasswordException;
 import org.example.userauthservice_oct2026morning.exceptions.UserNotRegisteredException;
@@ -38,6 +42,13 @@ public class AuthService implements IAuthService {
     @Autowired
     private SecretKey secretKey;
 
+    @Autowired
+    private KafkaProducerClient kafkaProducerClient;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+
     @Override
     public User signup(String name, String phoneNumber, String email, String password) {
         Optional<User> optionalUser = userRepo.findByEmail(email);
@@ -64,6 +75,18 @@ public class AuthService implements IAuthService {
         List<Role> roleList = new ArrayList<>();
         roleList.add(role);
         user.setRoleList(roleList);
+
+        //We should be putting message in kafka
+        EmailDto emailDto = new EmailDto();
+        emailDto.setTo(email);
+        emailDto.setFrom("anuragonhiring@gmail.com");
+        emailDto.setSubject("Welcome to Scaler");
+        emailDto.setBody("Have a good learning experience");
+        try {
+            kafkaProducerClient.putMessageInKafka("signup", objectMapper.writeValueAsString(emailDto));
+        }catch (JsonProcessingException exception) {
+            throw new RuntimeException(exception.getMessage());
+        }
 
         return userRepo.save(user);
     }

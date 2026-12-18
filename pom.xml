@@ -57,11 +57,11 @@
         </dependency>
 
         <!-- Source: https://mvnrepository.com/artifact/org.springframework.cloud/spring-cloud-starter-netflix-eureka-client -->
-        <dependency>
-            <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
-            <version>4.1.4</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.cloud</groupId>-->
+<!--            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>-->
+<!--            <version>4.1.4</version>-->
+<!--        </dependency>-->
 
         <!-- Source: https://mvnrepository.com/artifact/org.springframework.kafka/spring-kafka -->
         <dependency>

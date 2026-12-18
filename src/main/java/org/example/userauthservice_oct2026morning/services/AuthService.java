@@ -77,16 +77,16 @@ public class AuthService implements IAuthService {
         user.setRoleList(roleList);
 
         //We should be putting message in kafka
-        EmailDto emailDto = new EmailDto();
-        emailDto.setTo(email);
-        emailDto.setFrom("anuragonhiring@gmail.com");
-        emailDto.setSubject("Welcome to Scaler");
-        emailDto.setBody("Have a good learning experience");
-        try {
-            kafkaProducerClient.putMessageInKafka("signup", objectMapper.writeValueAsString(emailDto));
-        }catch (JsonProcessingException exception) {
-            throw new RuntimeException(exception.getMessage());
-        }
+//        EmailDto emailDto = new EmailDto();
+//        emailDto.setTo(email);
+//        emailDto.setFrom("anuragonhiring@gmail.com");
+//        emailDto.setSubject("Welcome to Scaler");
+//        emailDto.setBody("Have a good learning experience");
+//        try {
+//            kafkaProducerClient.putMessageInKafka("signup", objectMapper.writeValueAsString(emailDto));
+//        }catch (JsonProcessingException exception) {
+//            throw new RuntimeException(exception.getMessage());
+//        }
 
         return userRepo.save(user);
     }
